@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - My Awesome Company</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-active {
+            border-bottom: 2px solid #3b82f6; /* blue-500 */
+            color: #3b82f6;
+        }
+        /* Basic styling for the success/error message box */
+        .message-box {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            font-size: 0.875rem;
+            max-width: 300px;
+        }
+        .message-box-success {
+            background-color: #d1fae5; /* green-100 */
+            color: #065f46; /* green-800 */
+            border: 1px solid #6ee7b7; /* green-300 */
+        }
+        .message-box-error {
+            background-color: #fee2e2; /* red-100 */
+            color: #991b1b; /* red-800 */
+            border: 1px solid #fca5a5; /* red-300 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600 hover:text-blue-700">My Awesome Co.</a>
+            <div class="space-x-4">
+                <a href="index.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                <a href="services.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                <a href="contact.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium nav-active">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-12">Get In Touch</h1>
+                <p class="text-lg text-gray-600 text-center mb-16 max-w-2xl mx-auto">We'd love to hear from you! Whether you have a question about our services, a project proposal, or just want to say hello, please feel free to reach out.</p>
+
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl">
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-6">Send Us a Message</h2>
+                        <form id="contactForm" novalidate>
+                            <div class="mb-5">
+                                <label for="name" class="block mb-2 text-sm font-medium text-gray-700">Full Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="John Doe" required>
+                                <p class="mt-1 text-xs text-red-500 hidden" id="nameError">Name is required.</p>
+                            </div>
+                            <div class="mb-5">
+                                <label for="email" class="block mb-2 text-sm font-medium text-gray-700">Email Address</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="you@example.com" required>
+                                <p class="mt-1 text-xs text-red-500 hidden" id="emailError">A valid email is required.</p>
+                            </div>
+                            <div class="mb-5">
+                                <label for="service" class="block mb-2 text-sm font-medium text-gray-700">Service of Interest (Optional)</label>
+                                <select id="service" name="service" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                    <option value="">Select a service</option>
+                                    <option value="consulting">Strategic Consulting</option>
+                                    <option value="webdev">Web Development</option>
+                                    <option value="marketing">Digital Marketing</option>
+                                    <option value="itsupport">Managed IT Services</option>
+                                    <option value="training">Training & Workshops</option>
+                                    <option value="custom">Custom Solutions</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block mb-2 text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Your message here..." required></textarea>
+                                <p class="mt-1 text-xs text-red-500 hidden" id="messageError">Message cannot be empty.</p>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="space-y-8">
+                         <div class="bg-gray-50 p-8 rounded-lg shadow-xl">
+                            <h2 class="text-2xl font-semibold text-gray-700 mb-6">Contact Details</h2>
+                            <div class="space-y-4 text-gray-600">
+                                <div class="flex items-start">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3 mt-1 flex-shrink-0">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-700">Our Office</h3>
+                                        <p>123 Awesome Street<br>Suite 404, Tech City, TC 54321</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3 mt-1 flex-shrink-0">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-700">Phone</h3>
+                                        <p>(555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3 mt-1 flex-shrink-0">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-700">Email</h3>
+                                        <p>info@myawesomecompany.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-8 rounded-lg shadow-xl">
+                             <h2 class="text-2xl font-semibold text-gray-700 mb-6">Business Hours</h2>
+                             <div class="text-gray-600 space-y-1">
+                                <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM</p>
+                                <p><strong>Saturday:</strong> 10:00 AM - 3:00 PM</p>
+                                <p><strong>Sunday:</strong> Closed</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-gray-200">
+            <div class="container mx-auto px-6 py-12 text-center">
+                <h2 class="text-2xl font-bold text-gray-700 mb-6">Find Us On The Map</h2>
+                <div class="w-full h-80 bg-gray-400 rounded-lg shadow-md flex items-center justify-center text-white">
+                    <p class="text-xl">Map Placeholder - Embed Your Map Here</p>
+                </div>
+                <p class="mt-4 text-sm text-gray-600">You can easily find our office location using the map above. We look forward to your visit!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="currentYear"></span> My Awesome Company. All rights reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">Designed with <span class="text-red-500">&hearts;</span> by Chris & Emma</p>
+        </div>
+    </footer>
+
+    <div id="formMessageBox" class="message-box">
+        <span id="formMessageText"></span>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Pre-fill service dropdown if query parameter exists
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceParam = urlParams.get('service');
+        if (serviceParam) {
+            const serviceSelect = document.getElementById('service');
+            if (serviceSelect) {
+                serviceSelect.value = serviceParam;
+            }
+        }
+
+        // Contact Form Handling (Basic Validation & Placeholder for Submission)
+        const contactForm = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const messageError = document.getElementById('messageError');
+        const formMessageBox = document.getElementById('formMessageBox');
+        const formMessageText = document.getElementById('formMessageText');
+
+        function showMessage(message, type = 'success') {
+            formMessageText.textContent = message;
+            formMessageBox.className = 'message-box'; // Reset classes
+            if (type === 'success') {
+                formMessageBox.classList.add('message-box-success');
+            } else {
+                formMessageBox.classList.add('message-box-error');
+            }
+            formMessageBox.style.display = 'block';
+            setTimeout(() => {
+                formMessageBox.style.display = 'none';
+            }, 5000); // Hide after 5 seconds
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent actual form submission for this static example
+            let isValid = true;
+
+            // Validate Name
+            if (nameInput.value.trim() === '') {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                nameError.classList.add('hidden');
+                nameInput.classList.remove('border-red-500');
+            }
+
+            // Validate Email
+            if (!validateEmail(emailInput.value)) {
+                emailError.classList.remove('hidden');
+                emailInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                emailError.classList.add('hidden');
+                emailInput.classList.remove('border-red-500');
+            }
+
+            // Validate Message
+            if (messageInput.value.trim() === '') {
+                messageError.classList.remove('hidden');
+                messageInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                messageError.classList.add('hidden');
+                messageInput.classList.remove('border-red-500');
+            }
+
+            if (isValid) {
+                // Placeholder for actual form submission logic (e.g., using Fetch API to a backend endpoint)
+                console.log('Form data:', {
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    service: document.getElementById('service').value,
+                    message: messageInput.value
+                });
+                
+                showMessage('Thank you for your message! We will get back to you shortly.', 'success');
+                contactForm.reset(); // Clear the form
+                 // Clear query params if any, so form isn't prefilled on manual refresh after submit
+                if (window.history.replaceState) {
+                    const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                    window.history.replaceState({path:cleanUrl},'',cleanUrl);
+                }
+
+            } else {
+                 showMessage('Please correct the errors in the form.', 'error');
+            }
+        });
+    </script>
+
+</body>
+</html>
